@@ -1,0 +1,62 @@
+// Accept N number from user and Accept one another number as NO, return frequency of NO from it
+//Input  :   N : 6
+//           NO :66
+//           Elements : 85  66  3  66   93  88
+//Output :   2
+//Input  :   N : 6
+//           NO : 12
+//           Elements : 11  66  10  80   11  111
+//Output :   0
+
+#include<stdio.h>
+#include<stdlib.h>
+
+
+int Frequency(int Arr[],int iLength,int iValue)
+{
+    int iCnt = 0 ,iCount = 0;
+
+    for(iCnt = 0; iCnt <iLength ; iCnt++)
+    {
+        if((Arr[iCnt] == iValue))
+        {
+            iCount++;
+        } 
+           
+    }
+    return iCount;
+}
+
+int main()
+{
+    int iSize = 0 , iRet = 0 ,iCnt = 0 , iValue = 0;
+    int *p = NULL;
+   
+
+    printf("Enter number of elements : ");
+    scanf("%d",&iSize);
+
+    printf("Enter number to search :");
+    scanf("%d",&iValue);
+
+    p = (int *)malloc(iSize*sizeof(int));
+    if(p == NULL)
+    {
+        printf("Unable to aloocate memory");
+        return -1;
+    }
+
+    printf("Enter element : \n");
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter elemets %d: ",iCnt + 1);
+        scanf("%d",&p[iCnt]);
+    }
+    
+    iRet = Frequency(p,iSize,iValue);
+    printf("%d",iRet);
+    free(p);
+
+    return 0;
+}
